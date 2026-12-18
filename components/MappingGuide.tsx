@@ -167,5 +167,5 @@ const MappingGuide: React.FC<MappingGuideProps> = ({ onHighlight, activeScreen }
     </div>
   );
 };
-
 export default MappingGuide;
+
