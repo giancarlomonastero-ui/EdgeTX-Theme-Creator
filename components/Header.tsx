@@ -5,8 +5,8 @@ import { Menu, X } from 'lucide-react';
 interface HeaderProps {
   lang: 'it' | 'en';
   setLang: (lang: 'it' | 'en') => void;
-  currentPage: 'designer' | 'gallery' | 'splash';
-  setCurrentPage: (page: 'designer' | 'gallery' | 'splash') => void;
+  currentPage: 'designer' | 'gallery' | 'splash' | 'guide';
+  setCurrentPage: (page: 'designer' | 'gallery' | 'splash' | 'guide') => void;
 }
 
 const Header: React.FC<HeaderProps> = ({ lang, setLang, currentPage, setCurrentPage }) => {
@@ -18,14 +18,16 @@ const Header: React.FC<HeaderProps> = ({ lang, setLang, currentPage, setCurrentP
       siteBtn: "Sito Ufficiale EdgeTX",
       galleryBtn: "Gallery",
       designerBtn: "Editor",
-      splashBtn: "Splash Screen"
+      splashBtn: "Splash Screen",
+      guideBtn: "Guida"
     },
     en: {
       subtitle: "Create custom themes for your EdgeTX color screen radio",
       siteBtn: "Official EdgeTX Site",
       galleryBtn: "Gallery",
       designerBtn: "Designer",
-      splashBtn: "Splash Screen"
+      splashBtn: "Splash Screen",
+      guideBtn: "Help"
     }
   };
 
@@ -54,7 +56,7 @@ const Header: React.FC<HeaderProps> = ({ lang, setLang, currentPage, setCurrentP
         <div className="flex items-center justify-between gap-4">
           <div>
             <h1 className="text-xl md:text-2xl font-bold tracking-tight text-white">
-              EdgeTX <span className="text-blue-500">Theme Designer</span> <span className="text-slate-500 text-xs md:text-sm font-medium">v.1.9</span>
+              EdgeTX <span className="text-blue-500">Theme Designer</span> <span className="text-slate-500 text-xs md:text-sm font-medium">v.2.1</span>
             </h1>
             <p className="text-slate-400 text-xs md:text-sm mt-0.5">{t[lang].subtitle}</p>
           </div>
@@ -165,6 +167,16 @@ const Header: React.FC<HeaderProps> = ({ lang, setLang, currentPage, setCurrentP
             >
               {t[lang].splashBtn}
             </button>
+            <button
+              onClick={() => setCurrentPage('guide')}
+              className={`text-xs py-2 px-4 rounded-full border transition-all ${
+                currentPage === 'guide'
+                  ? 'bg-blue-600 border-blue-500 text-white shadow-[0_0_12px_rgba(59,130,246,0.3)]'
+                  : 'bg-slate-800 hover:bg-slate-700 text-slate-300 border-slate-700'
+              }`}
+            >
+              {t[lang].guideBtn}
+            </button>
             <a 
               href="https://edgetx.org/" 
               target="_blank" 
@@ -226,6 +238,19 @@ const Header: React.FC<HeaderProps> = ({ lang, setLang, currentPage, setCurrentP
             }`}
           >
             {t[lang].splashBtn}
+          </button>
+          <button
+            onClick={() => {
+              setCurrentPage('guide');
+              setIsMenuOpen(false);
+            }}
+            className={`text-left text-sm py-2 px-4 rounded-lg border transition-all ${
+              currentPage === 'guide'
+                ? 'bg-blue-600 border-blue-500 text-white font-medium shadow-[0_0_12px_rgba(59,130,246,0.2)]'
+                : 'bg-slate-950/40 hover:bg-slate-800 text-slate-300 border-slate-850'
+            }`}
+          >
+            {t[lang].guideBtn}
           </button>
           <a 
             href="https://edgetx.org/" 

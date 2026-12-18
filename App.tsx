@@ -5,6 +5,7 @@ import Preview from './components/Preview.tsx';
 import Header from './components/Header.tsx';
 import GalleryPage from './components/GalleryPage.tsx';
 import SplashPage from './components/SplashPage.tsx';
+import GuidePage from './components/GuidePage.tsx';
 
 type ScreenID = 'screenshot1' | 'screenshot2' | 'screenshot3';
 
@@ -164,7 +165,7 @@ const App: React.FC = () => {
   const [selectedResolution, setSelectedResolution] = useState<TargetResolution>('480x272');
   const [exportProgress, setExportProgress] = useState(0);
   const [exportStatus, setExportStatus] = useState("");
-  const [currentPage, setCurrentPage] = useState<'designer' | 'gallery' | 'splash'>('designer');
+  const [currentPage, setCurrentPage] = useState<'designer' | 'gallery' | 'splash' | 'guide'>('designer');
 
   const t = (key: Exclude<keyof typeof translations['it'], 'varDescriptions'>): string => translations[lang][key] as string;
 
@@ -529,6 +530,10 @@ ${colorsLines}`;
         />
       ) : currentPage === 'splash' ? (
         <SplashPage
+          lang={lang}
+        />
+      ) : currentPage === 'guide' ? (
+        <GuidePage
           lang={lang}
         />
       ) : (
