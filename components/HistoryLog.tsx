@@ -69,3 +69,4 @@ const HistoryLog: React.FC<HistoryLogProps> = ({ history, currentIndex, onJump }
 };
 
 export default HistoryLog;
+
