@@ -22,3 +22,8 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+# Google AI Studio e documentazione interna
+/.aistudio/
+/AI_STUDIO_INSTRUCTIONS.md
+/PREVIEW_MAP.md
+/PROJECT_CONTEXT.md
