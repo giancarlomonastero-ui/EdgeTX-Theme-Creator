@@ -29,7 +29,7 @@ const App: React.FC = () => {
       instructions: "Dopo l’esportazione del template in formato ZIP, crea una cartella con lo stesso nome del template dentro /THEMES della MicroSD della radio (puoi collegare la radio al PC) e inserisci al suo interno tutti i file contenuti nello ZIP. Per impostare il template in EdgeTX vai in SYS/Themes",
       support: "Supporto",
       supportText: "Il progetto è e rimarrà gratuito. Le donazioni sono facoltative e servono solo a supportare lo sviluppo. Progetto sviluppato da Giancarlo Monastero.",
-      donationBtn: "Donazione PayPal",
+      donationBtn: "Sostieni con PayPal",
       assetTitle: "Personalizzazione Assets",
       assetWarning: "Attenzione: l’immagine e l’etichetta del modello, nel preview del template, servono esclusivamente per generare i tre screenshot del template finale. Nel template viene esportata solo l’immagine di sfondo. Si consiglia di creare lo sfondo a 800×480 per garantire la compatibilità con TX16S MK3.",
       labelModel: "Etichetta Modello",
@@ -82,7 +82,7 @@ const App: React.FC = () => {
       instructions: "After exporting the template in ZIP format, create a folder with the same name as the template inside /THEMES on the radio's MicroSD (you can connect the radio to your PC) and put all the files from the ZIP inside. To set the template in EdgeTX, go to SYS/Themes.",
       support: "Support",
       supportText: "The project is and will remain free. Donations are optional and only serve to support development. Project developed by Giancarlo Monastero.",
-      donationBtn: "PayPal Donation",
+      donationBtn: "Sostieni con PayPal",
       assetTitle: "Asset Customization",
       assetWarning: "Warning: The image and model label in the template preview are used exclusively to generate the three final screenshots. Only the background image is exported in the template. We recommend creating the background at 800×480 to ensure compatibility with TX16S MK3.",
       labelModel: "Model Label",
@@ -707,12 +707,13 @@ ${colorsLines}`;
                 {t('supportText')}
               </p>
               <a 
-                href="https://www.paypal.com/cgi-bin/webscr?cmd=_donations&business=giancarlomonastero@gmail.com&currency_code=EUR&source=url"
+                href="https://paypal.me/gmonastero64"
                 target="_blank"
                 rel="noopener noreferrer"
+                aria-label={t('donationBtn')}
                 className="w-full bg-[#0070ba] hover:bg-[#005ea6] text-white font-black py-3 rounded-xl text-[10px] uppercase tracking-widest shadow-lg flex items-center justify-center gap-2 transition-all"
               >
-                <svg className="w-4 h-4" viewBox="0 0 24 24" fill="currentColor">
+                <svg className="w-4 h-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                   <path d="M20.067 8.478c.492.88.556 2.014.307 3.292-.51 2.615-2.28 4.095-4.88 4.095h-1.428l-.517 2.658-.024.126-.516 2.652a.63.63 0 01-.617.51h-2.58a.515.515 0 01-.508-.614l.006-.034.494-2.54.02-.102.006-.034.507-2.607.019-.098.508-2.61a.631.631 0 01.617-.51h1.565c2.454 0 4.14-1.206 4.654-3.84a3.911 3.911 0 00.11-.83c.036-.45.025-.847-.074-1.183l-.001-.004c.002-.007.004-.015.007-.022.007-.024.015-.048.024-.072l.001-.002a3.3 3.3 0 01.183-.393c.063-.12.133-.23.21-.334l.007-.009.006-.007c.101-.133.217-.253.348-.362.106-.088.222-.164.35-.228.148-.073.308-.124.477-.148.114-.016.23-.021.348-.014.12.007.237.026.348.057.108.03.21.072.304.124.1.055.19.122.27.2.083.08.154.17.214.267.062.1.11.208.146.32l.001.004zM6.51 17.53l.944-4.852.02-.102.946-4.86.02-.101.944-4.853a.63.63 0 01.618-.51h5.568c1.383 0 2.5.344 3.336 1.028.835.684 1.253 1.636 1.253 2.857 0 1.24-.26 2.373-.78 3.4-.52 1.026-1.28 1.833-2.28 2.42-.999.587-2.228.88-3.687.88h-1.427l-.518 2.658-.024.126-.516 2.652a.63.63 0 01-.617.51H6.51a.515.515 0 01-.508-.614l.006-.034z"/>
                 </svg>
                 {t('donationBtn')}
